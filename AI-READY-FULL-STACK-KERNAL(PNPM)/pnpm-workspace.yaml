@@ -1,0 +1,47 @@
+# pnpm-workspace.yaml
+# Enterprise AI Kernel - PNPM Workspace Configuration
+# This enables monorepo management with strict dependency isolation
+
+packages:
+  # Main applications
+  - 'frontend'
+  - 'backend'
+
+  # Shared packages
+  - 'packages/*'
+
+  # Additional apps (admin dashboard, docs, etc.)
+  - 'apps/*'
+
+  # Tools and utilities
+  - 'tools/*'
+
+# PNPM Configuration
+# Enable strict peer dependencies to prevent phantom dependencies
+strict-peer-dependencies: true
+
+# Use hard links for better performance and disk usage
+store-dir: ~/.pnpm-store
+
+# Don't hoist dependencies to avoid dependency conflicts
+shamefully-hoist: false
+
+# Enable workspace protocol for internal dependencies
+link-workspace-packages: true
+
+# Shared dependencies that should be hoisted to root
+shared-workspace-lockfile: true
+
+# Node.js version constraint
+node-linker: isolated
+
+# Registry configuration
+registry: https://registry.npmjs.org/
+
+# Performance optimizations
+verify-store-integrity: true
+store-registry-update-rate: 300000
+
+# Security settings  
+audit-level: moderate
+fund: false

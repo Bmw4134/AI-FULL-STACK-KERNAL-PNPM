@@ -1,0 +1,97 @@
+{
+  "name": "enterprise-ai-kernel",
+  "version": "2.0.0",
+  "description": "Enterprise-grade AI-ready full-stack application kernel with PNPM workspaces",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@8.15.0",
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=8.0.0",
+    "python": ">=3.11.0"
+  },
+  "scripts": {
+    "dev": "concurrently \"pnpm:dev:*\"",
+    "dev:frontend": "pnpm --filter frontend dev",
+    "dev:backend": "cd backend && uvicorn main:app --reload --port 8000",
+    "dev:docs": "pnpm --filter docs dev",
+
+    "build": "pnpm -r build",
+    "build:frontend": "pnpm --filter frontend build",
+    "build:backend": "cd backend && python -m build",
+
+    "lint": "pnpm -r lint",
+    "lint:fix": "pnpm -r lint:fix",
+    "lint:frontend": "pnpm --filter frontend lint",
+    "lint:backend": "cd backend && ruff check . && black --check .",
+
+    "format": "pnpm -r format",
+    "format:frontend": "pnpm --filter frontend format",
+    "format:backend": "cd backend && ruff format . && black .",
+
+    "test": "pnpm -r test",
+    "test:frontend": "pnpm --filter frontend test",
+    "test:backend": "cd backend && pytest",
+    "test:e2e": "pnpm --filter e2e-tests test",
+
+    "type-check": "pnpm -r type-check",
+    "type-check:frontend": "pnpm --filter frontend type-check",
+    "type-check:backend": "cd backend && mypy .",
+
+    "db:migrate": "cd backend && alembic upgrade head",
+    "db:seed": "cd backend && python scripts/seed_data.py",
+    "db:reset": "cd backend && python scripts/reset_database.py",
+
+    "docker:build": "docker-compose build",
+    "docker:dev": "docker-compose -f docker-compose.dev.yml up -d",
+    "docker:prod": "docker-compose -f docker-compose.prod.yml up -d",
+    "docker:down": "docker-compose down -v",
+
+    "clean": "pnpm -r clean && rm -rf node_modules",
+    "clean:install": "pnpm clean && pnpm install",
+
+    "security:scan": "pnpm audit && cd backend && safety check",
+    "deps:update": "pnpm up -r --latest && cd backend && pip-tools compile --upgrade requirements.in",
+
+    "prepare": "husky install"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^18.4.3",
+    "@commitlint/config-conventional": "^18.4.3",
+    "concurrently": "^8.2.2",
+    "husky": "^8.0.3",
+    "lint-staged": "^15.2.0",
+    "turbo": "^1.11.2"
+  },
+  "workspaces": [
+    "frontend",
+    "packages/*",
+    "apps/*",
+    "tools/*"
+  ],
+  "commitlint": {
+    "extends": ["@commitlint/config-conventional"]
+  },
+  "lint-staged": {
+    "*.{js,jsx,ts,tsx}": ["eslint --fix", "prettier --write"],
+    "*.{py}": ["ruff format", "black"],
+    "*.{md,json,yaml,yml}": ["prettier --write"]
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/enterprise-ai-kernel.git"
+  },
+  "keywords": [
+    "ai",
+    "nextjs",
+    "fastapi",
+    "enterprise",
+    "pnpm",
+    "monorepo",
+    "full-stack",
+    "typescript",
+    "python"
+  ],
+  "author": "Your Name <your.email@company.com>",
+  "license": "MIT"
+}
